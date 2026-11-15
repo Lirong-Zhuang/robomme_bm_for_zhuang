@@ -42,8 +42,8 @@ def build_peg(
     radius: float,
     *,
     initial_pose: Optional["sapien.Pose"] = None,
-    head_color: str = "#EC7357",
-    tail_color: str = "#F5F5F5",
+    head_color: str = "#000000",
+    tail_color: str = "#FFFFFF",
     density: float = 1200.0,
     name: str = "peg",
 ) -> Tuple["sapien.Articulation", "sapien.Link", "sapien.Link"]:

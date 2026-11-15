@@ -158,10 +158,11 @@ class InsertPeg(BaseEnv):
         self._peg_initial_poses = []
 
         offsets = [0.1,0,-0.1]  # X-axis differences for the 3 pegs
-        # Sample a single pair of colors so all pegs share the same appearance per seed.
-        peg_head_color = torch.rand(3, generator=self._hb_generator).tolist()
-        # Use complementary tail color so head/tail are contrasting.
-        peg_tail_color = [1.0 - c for c in peg_head_color]
+        # Temporarily standardize semantic peg ends for agentic grounding.
+        # The VLM selects the black or white end, OpenCV isolates that half,
+        # and F2G estimates the selected half-center pose.
+        peg_head_color = [0.0, 0.0, 0.0]
+        peg_tail_color = [1.0, 1.0, 1.0]
 
         for offset in offsets:
             peg_spawn_translation = np.array([self.length / 2 , -0.15-offset, self.radius], dtype=np.float32)

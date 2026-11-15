@@ -181,8 +181,8 @@ class MoveCube(BaseEnv):
             radius=self.radius,
             initial_pose=peg_initial_pose,
             name='peg',
-            head_color= "#EC7357",
-            tail_color= "#EC7357",
+            head_color="#000000",
+            tail_color="#FFFFFF",
         )
 
         # Create lists for backward compatibility
