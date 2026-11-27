@@ -89,11 +89,20 @@ def get_language_goal(self, env):
         target_color = getattr(self.env.unwrapped, "target_color_name", "unknown")
         if repeats > 1:
             word = num2words.get(repeats, str(repeats))
-            language_goals.append(f"pick up the {target_color} cube, move it to the top of the right-side target, then move it to the top of the left-side target, repeating this back-and-forth motion {word} times, finally press the button to stop")
-            language_goals.append(f"pick up the {target_color} cube, move it to the right-side target and then to the left-side target, repeating this right-to-left swing motion {word} times, then put down the cube and press the button to stop")
+            language_goals.append(
+                f"Pick up the {target_color} cube, move it to the right-side target and then to the left-side target, "
+                f"repeating this right-to-left swing motion {word} times, then put down the cube and press the button to stop."
+            )
+            language_goals.append(
+                f"pick up the {target_color} cube, move it to the top of the right-side target, then move it to the top of "
+                f"the left-side target, repeating this back-and-forth motion {word} times, then put down the cube and press the button to stop"
+            )
         else:
+            language_goals.append(
+                f"Pick up the {target_color} cube, move it to the right-side target and then put down the cube "
+                "on the left-side target and press the button to stop."
+            )
             language_goals.append(f"pick up the {target_color} cube, move it to the top of the right-side target, then put it down on the left-side target, finally press the button to stop")
-            language_goals.append(f"pick up the {target_color} cube, move it to the right-side target and then put it down on the left-side target, then press the button to stop")
 
     elif env == "VideoUnmask":
         color_names = getattr(self.env.unwrapped, "color_names", ["unknown", "unknown", "unknown"])
